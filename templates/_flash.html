@@ -1,0 +1,7 @@
+{% with msgs = get_flashed_messages(with_categories=true) %}
+{% for cat, m in msgs %}
+<div class="alert alert-{{ 'success' if cat == 'success' else 'danger' }} alert-dismissible fade show" role="alert">
+  {{ m }}<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+</div>
+{% endfor %}
+{% endwith %}

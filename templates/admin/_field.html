@@ -1,0 +1,16 @@
+{% macro field(f, values, errors) %}
+<div class="mb-3">
+  <label class="form-label fw-medium" for="f-{{ f.name }}">{{ f.label }}{% if f.required %} <span class="text-danger">*</span>{% endif %}</label>
+  {% if f.type == 'textarea' %}
+    <textarea class="form-control {{ 'is-invalid' if errors.get(f.name) }}" id="f-{{ f.name }}" name="{{ f.name }}" rows="5" maxlength="{{ f.max }}" {{ 'required' if f.required }}>{{ values.get(f.name) or '' }}</textarea>
+  {% else %}
+    <input class="form-control {{ 'is-invalid' if errors.get(f.name) }}" id="f-{{ f.name }}" type="{{ f.type }}" name="{{ f.name }}"
+      value="{{ values.get(f.name) if values.get(f.name) is not none else '' }}"
+      {% if f.max and f.type in ('text','email','tel','url') %}maxlength="{{ f.max }}"{% endif %}
+      {% if f.type == 'number' %}min="{{ f.min }}" max="{{ f.max }}"{% endif %}
+      {{ 'required' if f.required }}>
+  {% endif %}
+  {% if errors.get(f.name) %}<div class="invalid-feedback">{{ errors[f.name] }}</div>{% endif %}
+  {% if f.hint %}<div class="form-text">{{ f.hint }}</div>{% endif %}
+</div>
+{% endmacro %}

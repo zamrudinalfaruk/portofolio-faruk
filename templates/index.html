@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block body %}
+{% from "_icons.html" import icon %}
+<nav class="navbar navbar-expand-lg sticky-top site-nav">
+  <div class="container">
+    <a class="navbar-brand brand-tag" href="#top"><b>{{ profile.title }}</b><small>{{ profile.name }}</small></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Buka menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        <li class="nav-item"><a class="nav-link" href="#proyek">Proyek</a></li>
+        <li class="nav-item"><a class="nav-link" href="#pengalaman">Pengalaman</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skill">Skill</a></li>
+        <li class="nav-item"><a class="nav-link" href="#proses">Proses</a></li>
+        <li class="nav-item"><a class="nav-link" href="#kontak">Kontak</a></li>
+        <li class="nav-item"><a class="btn btn-outline-primary btn-sm" href="{{ url_for('login') }}">Admin</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+  <div class="container">{% include "_flash.html" %}</div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-word" aria-hidden="true">PORTFOLIO</div>
+    <div class="hero-photo">
+      {% if profile.photo %}
+        <img src="{{ url_for('static', filename='uploads/' ~ profile.photo) }}" alt="Foto {{ profile.name }}">
+      {% else %}
+        <div class="photo-placeholder" aria-hidden="true">{{ profile.name[:1] }}</div>
+      {% endif %}
+    </div>
+    <div class="container hero-grid">
+      <div class="hero-left reveal">
+        <span class="script">Hello, I'm</span>
+        <h1 class="hero-name">{{ profile.name }}</h1>
+        <p class="hero-role">{{ profile.title }}</p>
+        <p class="hero-about">{{ profile.about|truncate(190) }}</p>
+        {% if profile.location %}<p class="avail">{{ icon('globe', 14) }} {{ profile.location }}</p>{% endif %}
+      </div>
+      <div class="hero-mid"></div>
+      <div class="hero-right">
+        {% if profile.tagline %}<div class="tagline">{{ icon('star', 22) }}<span>{{ profile.tagline }}</span></div>{% endif %}
+        <div class="stats">
+          <div class="stat"><b>{{ projects|length }}+</b><span>Proyek</span></div>
+          <div class="stat"><b>{{ skills|length }}+</b><span>Skill</span></div>
+          <div class="stat"><b>{{ experiences|length }}+</b><span>Pengalaman</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROYEK -->
+  <section id="proyek" class="block">
+    <div class="container">
+      <h2 class="sec-title">Proyek pilihan</h2>
+      {% if projects %}
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for p in projects %}
+        <div class="col">
+          <article class="proj">
+            <div class="proj-thumb"><span>{{ p.title[:2] }}</span>
+              {% if p.tech %}<div class="proj-tags">{% for t in p.tech|split_csv %}<i>{{ t }}</i>{% endfor %}</div>{% endif %}
+            </div>
+            <div class="proj-info">
+              <b class="proj-num">{{ '%02d'|format(loop.index) }}</b>
+              <div class="flex-grow-1">
+                <h3>{{ p.title }}</h3>
+                <p>{{ p.description }}</p>
+                <div class="proj-links">
+                  {% if p.url %}<a href="{{ p.url }}" target="_blank" rel="noopener noreferrer">Demo</a>{% endif %}
+                  {% if p.repo_url %}<a href="{{ p.repo_url }}" target="_blank" rel="noopener noreferrer">Kode</a>{% endif %}
+                </div>
+              </div>
+              {% if p.url or p.repo_url %}<a class="proj-go" href="{{ p.url or p.repo_url }}" target="_blank" rel="noopener noreferrer" aria-label="Buka {{ p.title }}">{{ icon('arrow', 22) }}</a>{% endif %}
+            </div>
+          </article>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}<p class="text-secondary">Belum ada proyek.</p>{% endif %}
+    </div>
+  </section>
+
+  <!-- PENGALAMAN -->
+  <section id="pengalaman" class="block">
+    <div class="container">
+      <h2 class="sec-title">Pengalaman kerja</h2>
+      {% if experiences %}
+        {% for e in experiences %}
+        <div class="exp-row">
+          <span class="when">{{ e.start_date|month }} – {{ e.end_date|month }}</span>
+          <div><h3>{{ e.role }}</h3><p class="text-secondary mb-1">{{ e.company }}</p>
+            {% if e.description %}<p class="mb-0 small">{{ e.description }}</p>{% endif %}</div>
+        </div>
+        {% endfor %}
+      {% else %}<p class="text-secondary">Belum ada pengalaman.</p>{% endif %}
+    </div>
+  </section>
+
+  <!-- PENDIDIKAN, SKILL, PROSES, KUTIPAN -->
+  <section id="skill" class="block p-0">
+    <div class="row g-0 trio">
+      <div class="col-lg-4 trio-cell">
+        <h2 class="sec-title">Pendidikan &amp; skill</h2>
+        <h4 class="mini">Pendidikan</h4>
+        {% if education %}
+          {% for e in education %}
+          <div class="edu">
+            <div><b>{{ e.degree }}</b><small>{{ e.school }}</small></div>
+            <span>{{ e.start_year }} – {{ e.end_year or 'Kini' }}</span>
+          </div>
+          {% endfor %}
+        {% else %}<p class="text-secondary">Belum ada data.</p>{% endif %}
+        <h4 class="mini mt-4">Skill</h4>
+        <div class="chips">
+          {% for s in skills %}<span class="chip">{{ s.name }}</span>{% else %}<span class="text-secondary">Belum ada skill.</span>{% endfor %}
+        </div>
+      </div>
+
+      <div class="col-lg-5 trio-cell" id="proses">
+        <h2 class="sec-title">Proses kerja</h2>
+        <ol class="process">
+          <li><span class="num">01</span><span class="pic">{{ icon('search') }}</span><div><b>Riset</b><p>Memahami tujuan, audiens, dan kebutuhan proyek.</p></div></li>
+          <li><span class="num">02</span><span class="pic">{{ icon('bulb') }}</span><div><b>Ide</b><p>Merencanakan alur, wireframe, dan konsep yang tepat.</p></div></li>
+          <li><span class="num">03</span><span class="pic">{{ icon('pen') }}</span><div><b>Desain</b><p>Membuat tampilan visual yang fokus pada pengalaman pengguna.</p></div></li>
+          <li><span class="num">04</span><span class="pic">{{ icon('code') }}</span><div><b>Develop</b><p>Membangun website yang cepat dan responsif.</p></div></li>
+          <li><span class="num">05</span><span class="pic">{{ icon('send') }}</span><div><b>Rilis</b><p>Menguji, mengoptimalkan, dan meluncurkan dengan matang.</p></div></li>
+        </ol>
+      </div>
+
+      <div class="col-lg-3 quote-cell">
+        <span class="qmark">“</span>
+        <p class="quote">{{ profile.tagline or 'Desain yang baik bukan hanya soal tampilan, tapi cara kerjanya.' }}</p>
+        <span class="script sign">{{ profile.name.split(' ')[0] }}</span>
+        <p class="quote-foot">Mari buat sesuatu yang hebat bersama.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak" class="block">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-4">
+          <h2 class="cta">Mari bekerja <span>sama</span></h2>
+          <p class="text-secondary">Saya terbuka untuk proyek dan kolaborasi baru. Mari buat sesuatu yang berdampak.</p>
+          <p class="avail">{{ icon('arrow', 16) }} Tersedia untuk freelance</p>
+        </div>
+        <div class="col-lg-4">
+          <ul class="contact-list">
+            {% if profile.email %}<li>{{ icon('mail') }}<a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>{% endif %}
+            {% if profile.github %}<li>{{ icon('globe') }}<a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer">{{ profile.github|replace('https://','')|replace('http://','') }}</a></li>{% endif %}
+            {% if profile.phone %}<li>{{ icon('phone') }}<span>{{ profile.phone }}</span></li>{% endif %}
+            {% if profile.location %}<li>{{ icon('pin') }}<span>{{ profile.location }}</span></li>{% endif %}
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <form method="post" action="{{ url_for('contact') }}" class="contact-form" novalidate>
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+            <div class="mb-3"><label class="form-label" for="c-name">Nama</label>
+              <input class="form-control" id="c-name" name="name" required maxlength="80" autocomplete="name"></div>
+            <div class="mb-3"><label class="form-label" for="c-email">Email</label>
+              <input class="form-control" id="c-email" type="email" name="email" required maxlength="120" autocomplete="email"></div>
+            <div class="mb-3"><label class="form-label" for="c-msg">Pesan</label>
+              <textarea class="form-control" id="c-msg" name="message" rows="4" required maxlength="1000"></textarea></div>
+            <button class="btn btn-primary w-100" type="submit">Kirim pesan</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="container d-flex flex-wrap justify-content-between gap-2">
+    <span>© {{ profile.name }}</span>
+    <span class="d-flex gap-3">
+      {% if profile.github %}<a href="{{ profile.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}
+      {% if profile.linkedin %}<a href="{{ profile.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>{% endif %}
+      {% if profile.instagram %}<a href="{{ profile.instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a>{% endif %}
+    </span>
+  </div>
+</footer>
+{% endblock %}

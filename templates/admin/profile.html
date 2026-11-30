@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}
+{% from "admin/_field.html" import field %}
+{% block content %}
+<h1 class="h2 mb-3">Profil</h1>
+<form method="post" enctype="multipart/form-data" novalidate style="max-width:680px">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  {% for f in fields %}{{ field(f, values, errors) }}{% endfor %}
+  <div class="mb-3">
+    <label class="form-label fw-medium" for="f-photo">Foto profil</label>
+    {% if values.photo %}<img class="thumb d-block mb-2" src="{{ url_for('static', filename='uploads/' ~ values.photo) }}" alt="Foto saat ini">{% endif %}
+    <input class="form-control {{ 'is-invalid' if errors.get('photo') }}" id="f-photo" type="file" name="photo" accept="image/png,image/jpeg,image/webp">
+    {% if errors.get('photo') %}<div class="invalid-feedback">{{ errors.photo }}</div>{% endif %}
+    <div class="form-text">PNG, JPG, atau WEBP. Maksimal 2 MB.</div>
+  </div>
+  <button class="btn btn-primary" type="submit">Simpan profil</button>
+</form>
+{% endblock %}

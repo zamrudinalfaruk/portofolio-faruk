@@ -1,0 +1,13 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<h1 class="h2">Ringkasan</h1>
+<p class="text-secondary">Kelola isi portofolio Anda dari sini.</p>
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3">
+  {% for key, cfg in sections.items() %}
+  <div class="col"><a class="card text-decoration-none h-100 shadow-sm" href="{{ url_for('list_items', section=key) }}">
+    <div class="card-body"><div class="display-6 fw-bold text-primary">{{ counts[key] }}</div><div class="text-secondary">{{ cfg.plural }}</div></div></a></div>
+  {% endfor %}
+  <div class="col"><a class="card text-decoration-none h-100 shadow-sm" href="{{ url_for('messages') }}">
+    <div class="card-body"><div class="display-6 fw-bold text-primary">{{ counts.messages }}</div><div class="text-secondary">Pesan masuk</div></div></a></div>
+</div>
+{% endblock %}

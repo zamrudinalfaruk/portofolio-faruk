@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Error {{ code }}{% endblock %}
+{% block body %}
+<main class="min-vh-100 d-flex align-items-center justify-content-center p-3">
+  <div class="card shadow-sm p-4 text-center" style="max-width:420px">
+    <h1 class="display-4 fw-bold">{{ code }}</h1><p>{{ text }}</p>
+    <a class="btn btn-primary" href="{{ url_for('index') }}">Ke beranda</a>
+  </div>
+</main>
+{% endblock %}

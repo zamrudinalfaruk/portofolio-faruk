@@ -1,0 +1,21 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<h1 class="h2 mb-3">Pesan masuk</h1>
+{% if rows %}
+<div class="d-grid gap-3" style="max-width:760px">
+{% for m in rows %}
+  <article class="card shadow-sm"><div class="card-body">
+    <div class="d-flex flex-wrap gap-2 align-items-baseline mb-2">
+      <strong>{{ m.name }}</strong> <a href="mailto:{{ m.email }}">{{ m.email }}</a>
+      <small class="text-secondary ms-auto">{{ m.created_at }}</small>
+    </div>
+    <p style="white-space:pre-wrap">{{ m.message }}</p>
+    <form method="post" action="{{ url_for('delete_message', msg_id=m.id) }}" data-confirm="Hapus pesan ini?" class="m-0">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <button class="btn btn-sm btn-outline-danger" type="submit">Hapus</button>
+    </form>
+  </div></article>
+{% endfor %}
+</div>
+{% else %}<div class="alert alert-secondary">Belum ada pesan.</div>{% endif %}
+{% endblock %}

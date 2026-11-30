@@ -1,0 +1,13 @@
+{% extends "admin/base.html" %}
+{% from "admin/_field.html" import field %}
+{% block content %}
+<h1 class="h2 mb-3">{{ 'Ubah' if editing else 'Tambah' }} {{ cfg.label|lower }}</h1>
+<form method="post" novalidate style="max-width:680px">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  {% for f in cfg.fields %}{{ field(f, values, errors) }}{% endfor %}
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary" type="submit">Simpan</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('list_items', section=section) }}">Batal</a>
+  </div>
+</form>
+{% endblock %}
