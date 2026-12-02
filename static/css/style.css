@@ -133,22 +133,24 @@ h1,h2,h3,h4{font-weight:600}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.proj-thumb{transition:none}}
 
-/* foto: menempel di dasar, di belakang tulisan */
-.hero-photo {
-  position: absolute;
-  bottom: 0;
-  left: 44%;
-  transform: translateX(-50%);
-  height: 140%;          /* UBAH INI: makin besar, kepala makin naik */
-  z-index: 1;
-}
+@media (max-width: 991.98px) {
+  .hero-photo {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    width: min(380px, 80%);
+    height: 420px;
+    margin: clamp(3rem, 16vw, 6rem) auto 0;
+    display: flex;
+    justify-content: center;
+  }
 
-.hero-photo img {
-  height: 100%;
-  width: auto;
-  display: block;
-}
-
-.hero-word {
-  z-index: 1;
+  .hero-photo img {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center top;
+  }
 }
