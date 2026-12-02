@@ -90,4 +90,4 @@ Untuk mengatur ulang data, hapus file tersebut lalu jalankan ulang.
 
 ## Identitas
 
-Isi bagian ini dengan nama, NIM, dan kelas Anda.
+Muhammad Zamrudin Alfaruk, 251111071, kelas B.

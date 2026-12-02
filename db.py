@@ -4,8 +4,8 @@ import sqlite3
 from flask import g
 from werkzeug.security import generate_password_hash
 
-DEFAULT_DB = "/tmp/[https://github.com/zamrudinalfaruk](https://github.com/zamrudinalfaruk)" if os.environ.get("VERCEL") else None
-DB_PATH = os.environ.get("DATABASE_PATH", DEFAULT_DB)
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+DB_PATH = os.environ.get("DATABASE_PATH") or ("/tmp/portfolio.db" if os.environ.get("VERCEL") else os.path.join(BASE_DIR, "instance", "portfolio.db"))
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
