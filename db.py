@@ -7,6 +7,12 @@ from werkzeug.security import generate_password_hash
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 DB_PATH = os.environ.get("DATABASE_PATH") or ("/tmp/portfolio.db" if os.environ.get("VERCEL") else os.path.join(BASE_DIR, "instance", "portfolio.db"))
 
+# Di Vercel: salin database bawaan dari repo ke /tmp supaya isinya tidak kosong
+if os.environ.get("VERCEL"):
+    _bundled = os.path.join(BASE_DIR, "instance", "portfolio.db")
+    if os.path.exists(_bundled) and not os.path.exists(DB_PATH):
+        shutil.copyfile(_bundled, DB_PATH)
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
