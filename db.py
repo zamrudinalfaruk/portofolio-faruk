@@ -1,5 +1,6 @@
 """Koneksi database SQLite dan skema tabel."""
 import os
+import shutil
 import sqlite3
 from flask import g
 from werkzeug.security import generate_password_hash
